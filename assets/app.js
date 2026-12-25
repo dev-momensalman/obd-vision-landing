@@ -14,6 +14,7 @@
       navDiagnosis: 'التشخيص الذكي',
       navCockpit: 'قمرة القيادة',
       navExplore: 'المميزات',
+      navGallery: 'شاشات التطبيق',
       navScenarios: 'التجارب الجاهزة',
       navFaq: 'الأسئلة',
       navDownload: 'تحميل التطبيق',
@@ -82,6 +83,10 @@
       tabDevice: 'التوصيل والمحاكي',
       tabAccount: 'الحساب والخصوصية',
 
+      galLine1: 'جولة داخل التطبيق.',
+      galLine2: 'كل الشاشات أمامك.',
+      galLead: 'تصفّح شاشات OBD Vision الحقيقية واضغط على أي شاشة لتكبيرها.',
+
       scenTitle: 'جرّب 16 سيناريو أعطال فوراً.',
       scenLead: 'لا تحتاج سيارة أو جهاز فحص لتجربة التطبيق — اختر أي حالة من المحاكي المدمج وشاهد التنبيهات والتقرير فوراً.',
       sfAll: 'الكل (16)',
@@ -141,6 +146,7 @@
       navDiagnosis: 'Smart Scan',
       navCockpit: 'Cockpit',
       navExplore: 'Features',
+      navGallery: 'App Screens',
       navScenarios: 'Try Scenarios',
       navFaq: 'FAQ',
       navDownload: 'Download App',
@@ -208,6 +214,10 @@
       tabHistory: 'My Cars & History',
       tabDevice: 'Connect & Demo',
       tabAccount: 'Account & Privacy',
+
+      galLine1: 'Inside the app.',
+      galLine2: 'Every screen up close.',
+      galLead: 'Browse real OBD Vision screens and tap any mockup to zoom in.',
 
       scenTitle: 'Try 16 car scenarios right now.',
       scenLead: 'No car or scanner required — pick any built-in scenario to see alerts, gauges, and clear reports immediately.',
@@ -368,6 +378,22 @@
     }
   };
 
+  // All 12 real Pixel 9 Pro framed mockups
+  var galleryItems = [
+    { src: './media/phones/home_ar.webp', ar: 'الرئيسية ولوحة الصحة', en: 'Home Dashboard' },
+    { src: './media/phones/precheck_ar.webp', ar: 'فحص ما قبل المسح', en: 'Pre-Scan Safety Check' },
+    { src: './media/phones/report_ar.webp', ar: 'ملخص التقرير الذكي', en: 'Smart Report Summary' },
+    { src: './media/phones/causes_ar.webp', ar: 'أسباب العطل بالاحتمالية', en: 'Ranked Root Causes' },
+    { src: './media/phones/live_ar.webp', ar: 'القراءات الحية للسيارة', en: 'Live Vehicle Gauges' },
+    { src: './media/phones/workshops_ar.webp', ar: 'مراكز الصيانة المعتمدة', en: 'Service Centers' },
+    { src: './media/phones/booking_ar.webp', ar: 'حجز موعد الصيانة', en: 'Appointment Booking' },
+    { src: './media/phones/history_ar.webp', ar: 'سجل الفحوصات والرحلات', en: 'Scan & Trip History' },
+    { src: './media/phones/vehicles_ar.webp', ar: 'مركباتي وإدارة السيارات', en: 'My Vehicles Garage' },
+    { src: './media/phones/device_ar.webp', ar: 'جهازي والمحاكي الذكي', en: 'My Device & Simulator' },
+    { src: './media/phones/profile_ar.webp', ar: 'حسابي والإعدادات', en: 'Profile & Settings' },
+    { src: './media/phones/lang_units_ar.webp', ar: 'اللغة ووحدات القياس', en: 'Language & Units' }
+  ];
+
   // All 16 real presets from the app, rewritten in plain everyday driver language
   var scenarios = [
     { key: 'normal', code: 'OK', sev: 'healthy', ar: 'سيارة سليمة', en: 'Healthy vehicle', metricsAr: '90°C • كل الأنظمة سليمة', metricsEn: '90°C • All systems healthy' },
@@ -413,6 +439,20 @@
       btn.classList.toggle('active', active);
       btn.setAttribute('aria-selected', active ? 'true' : 'false');
     });
+  }
+
+  function renderGallery() {
+    var track = document.getElementById('galleryTrack');
+    if (!track) return;
+    track.innerHTML = galleryItems.map(function (item) {
+      var label = currentLang === 'ar' ? item.ar : item.en;
+      return (
+        '<button type="button" class="gallery-card" data-gallery-src="' + item.src + '" data-gallery-caption="' + label + '" aria-label="' + label + '">' +
+          '<img src="' + item.src + '" alt="' + label + '" width="520" height="1098" loading="lazy" decoding="async" class="phone-shadow">' +
+          '<span class="gallery-caption">' + label + '</span>' +
+        '</button>'
+      );
+    }).join('');
   }
 
   function renderScenarios() {
@@ -467,6 +507,7 @@
     document.getElementById('livePhoneImg').src = './media/phones/live_ar.webp';
 
     renderTab();
+    renderGallery();
     renderScenarios();
   }
 
@@ -524,6 +565,29 @@
         openLightbox(img.dataset.zoomSrc || img.src, img.dataset.zoomCaption || img.alt);
       });
     });
+
+    var track = document.getElementById('galleryTrack');
+    if (track) {
+      track.addEventListener('click', function (e) {
+        var card = e.target.closest('.gallery-card');
+        if (!card) return;
+        openLightbox(card.dataset.gallerySrc, card.dataset.galleryCaption);
+      });
+      var prevBtn = document.getElementById('galleryPrevBtn');
+      var nextBtn = document.getElementById('galleryNextBtn');
+      if (prevBtn) {
+        prevBtn.addEventListener('click', function () {
+          var dir = document.documentElement.dir === 'rtl' ? 1 : -1;
+          track.scrollBy({ left: dir * 280, behavior: 'smooth' });
+        });
+      }
+      if (nextBtn) {
+        nextBtn.addEventListener('click', function () {
+          var dir = document.documentElement.dir === 'rtl' ? -1 : 1;
+          track.scrollBy({ left: dir * 280, behavior: 'smooth' });
+        });
+      }
+    }
 
     document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
     document.getElementById('lightbox').addEventListener('click', function (e) {

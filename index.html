@@ -105,6 +105,7 @@
         <a href="#ai-diagnosis" data-i18n="navDiagnosis">التشخيص الذكي</a>
         <a href="#cockpit" data-i18n="navCockpit">قمرة القيادة</a>
         <a href="#explore" data-i18n="navExplore">المميزات</a>
+        <a href="#gallery" data-i18n="navGallery">شاشات التطبيق</a>
         <a href="#scenarios" data-i18n="navScenarios">التجارب الجاهزة</a>
         <a href="#faq" data-i18n="navFaq">الأسئلة</a>
       </nav>
@@ -372,8 +373,33 @@
       </div>
     </section>
 
-    <!-- 7. Interactive 16-Scenario Fault Explorer -->
-    <section id="scenarios" class="section bg-surface">
+    <!-- 7. Real 12-Screen Pixel 9 Pro Mockups Gallery -->
+    <section id="gallery" class="section bg-surface">
+      <div class="container">
+        <div class="gallery-head">
+          <div class="gallery-head-copy">
+            <h2 class="section-title">
+              <span data-i18n="galLine1">جولة داخل التطبيق.</span>
+              <span class="editorial-accent" data-i18n="galLine2">كل الشاشات أمامك.</span>
+            </h2>
+            <p class="section-lead" data-i18n="galLead">تصفّح شاشات OBD Vision الحقيقية واضغط على أي شاشة لتكبيرها.</p>
+          </div>
+          <div class="gallery-controls" role="group" aria-label="التنقل بين شاشات التطبيق">
+            <button id="galleryPrevBtn" type="button" class="gallery-arrow" aria-label="الشاشة السابقة">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </button>
+            <button id="galleryNextBtn" type="button" class="gallery-arrow" aria-label="الشاشة التالية">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div id="galleryTrack" class="gallery-track" tabindex="0" aria-label="معرض شاشات تطبيق OBD Vision"></div>
+      </div>
+    </section>
+
+    <!-- 8. Interactive 16-Scenario Fault Explorer -->
+    <section id="scenarios" class="section bg-white">
       <div class="container">
         <h2 class="section-title section-title-center" data-i18n="scenTitle">
           جرّب 16 سيناريو أعطال فوراً.
@@ -394,8 +420,8 @@
       </div>
     </section>
 
-    <!-- 8. Clean 4-Card Minimal Everyday Value Grid -->
-    <section class="section bg-white">
+    <!-- 9. Clean 4-Card Minimal Everyday Value Grid -->
+    <section class="section bg-surface">
       <div class="container">
         <h2 class="section-title section-title-center">
           <span data-i18n="gridLine1">وكل التفاصيل الصغيرة </span>
@@ -427,8 +453,8 @@
       </div>
     </section>
 
-    <!-- 9. Hairline Minimal FAQ -->
-    <section id="faq" class="section bg-surface">
+    <!-- 10. Hairline Minimal FAQ -->
+    <section id="faq" class="section bg-white">
       <div class="container-narrow">
         <h2 class="section-title section-title-center" data-i18n="faqTitle">الأسئلة الشائعة</h2>
 
