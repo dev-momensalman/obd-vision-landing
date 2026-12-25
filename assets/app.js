@@ -14,107 +14,117 @@
       navDiagnosis: 'التشخيص الذكي',
       navCockpit: 'قمرة القيادة',
       navExplore: 'المميزات',
-      navScenarios: 'السيناريوهات',
+      navScenarios: 'التجارب الجاهزة',
       navFaq: 'الأسئلة',
-      navDownload: 'تحميل APK',
+      navDownload: 'تحميل التطبيق',
 
-      heroPill: 'بروتوتايب عامل • Android APK v1.0.0',
-      heroLine1: 'تشخيص سيارتك بذكاء.',
-      heroLine2: 'بالملي، وحتى بدون نت.',
-      heroDesc: 'اقرأ أعطال كمبيوتر السيارة (OBD-II) والحساسات الحية عبر ESP32 BLE أو المحاكي الداخلي، مع محرك قواعد فوري بدون إنترنت وذكاء اصطناعي هجين يرتّب الأسباب الجذرية — بواجهة عربية وإنجليزية كاملة.',
+      heroPill: 'نسخة تجريبية مجانية • أندرويد',
+      heroLine1: 'اعرف أعطال سيارتك.',
+      heroLine2: 'ببساطة، وحتى بدون نت.',
+      heroDesc: 'اعرف أعطال سيارتك وتابع حالة المحرك والبطارية والحرارة لحظة بلحظة عبر البلوتوث، أو جرّب التطبيق فوراً بـ 16 سيناريو جاهز بدون سيارة — بشرح واضح باللغتين العربية والإنجليزية.',
       btnDownloadSub: 'تحميل مباشر • 61.1 MB',
       btnDownloadMain: 'تحميل APK للأندرويد',
       heroSecondaryBtn: 'استكشف قمرة القيادة',
-      metaAndroid: 'Android 8.0+ (API 26)',
-      metaLang: 'عربي RTL / English LTR',
-      metaSim: '16 سيناريو محاكاة مدمج',
+      metaAndroid: 'لأجهزة أندرويد 8.0+',
+      metaLang: 'عربي وإنجليزي',
+      metaSim: '16 تجربة جاهزة بدون سيارة',
 
-      toast1Sub: 'ESP32 BLE + محاكي',
+      toast1Sub: 'بلوتوث + محاكي ذكي',
       toast1Title: '16 سيناريو جاهز بدون سيارة',
-      toast2Sub: 'ذكاء اصطناعي آمن',
-      toast2Title: 'RuleEngine فوري بدون نت',
+      toast2Sub: 'تشخيص آمن وواضح',
+      toast2Title: 'فحص فوري حتى بدون إنترنت',
 
-      f1Line1: 'أكواد الأعطال واضحة.',
-      f1Line2: 'بلا تخمين وبلا هلوسة.',
-      f1Desc: 'فحص إرشادي من 3 خطوات يفصل تماماً بين القراءات الفعلية من الحساسات واستنتاجات الذكاء الاصطناعي، ويعرض درجة الخطورة والخطوة القادمة المقترحة بلغة بسيطة.',
-      f1Item1T: 'فحص إرشادي من 3 خطوات + 27 حساساً',
-      f1Item1D: 'قائمة أمان قبل المسح، قراءة أكواد SAE القياسية (P / C / B / U)، ومتابعة مباشرة لتقدم الفحص حتى إصدار التقرير الكامل.',
-      f1Item2T: 'تحليل هجين + ترتيب الأسباب الجذرية',
-      f1Item2D: 'يجمع بين RuleEngine الحتمي على الهاتف ومحرك Vercel Hybrid AI لترتيب الأسباب المحتملة بنسبة الثقة وخطوات الفحص مع تنبيه سلامة واضح.',
-      f1Item3T: 'فصل القياس عن الاستنتاج + تصدير التقرير',
-      f1Item3D: 'شارات واضحة تميّز «قياس مباشر من الحساسات» عن «استنتاج احتمالي بالذكاء الاصطناعي»، مع مشاركة التقرير ونسخه للفني.',
+      f1Line1: 'لمبة الأعطال مفهومة.',
+      f1Line2: 'بدون حيرة أو تخمين.',
+      f1Desc: 'فحص إرشادي سهل من 3 خطوات يشرح لك سبب لمبة الأعطال بلغة بسيطة، درجة الخطورة، والخطوة الجاية قبل ما تروح الورشة.',
+      f1Item1T: 'فحص شامل من 3 خطوات',
+      f1Item1D: 'تجهيز سريع للسلامة، فحص 27 مؤشراً في سيارتك، وتقرير واضح جاهز خلال ثوانٍ.',
+      f1Item2T: 'تفسير ذكي لأسباب العطل',
+      f1Item2D: 'يرتّب لك الأسباب الأكثر احتمالاً بنسبة الثقة ويوضحلك الخطوة العملية القادمة قبل تغيير أي قطعة.',
+      f1Item3T: 'فصل الحقائق عن التوقعات + مشاركة التقرير',
+      f1Item3D: 'يميز بوضوح بين القراءة الفعلية من السيارة والتقدير الذكي، مع مشاركة التقرير للفني بنقرة واحدة.',
 
       f2Line1: 'قمرة قيادة تفاعلية.',
-      f2Line2: 'كل حساس أمام عينيك.',
-      f2Desc: 'شاشة عدادات رياضية بمظهرين (نهاري وليلي HUD) وتصفح أفقي ملء الشاشة، مع مراقبة لحظية لأهم مؤشرات المحرك والكهرباء والوقود وتنبيهات مبكرة قبل تفاقم العطل.',
-      f2B1: 'أكثر من 11 مؤشر OBD-II حي (PIDs): RPM، السرعة، حرارة المبرد، البطارية والدينامو، حمل المحرك، STFT/LTFT، TPS، MAP، MAF، IAT، وTiming Advance.',
-      f2B2: 'قمرة قيادة بمظهرين (Daylight / Night HUD) مع وضع أفقي كامل، عداد أقصى سرعة، مدة الرحلة، وزر إيقاف مؤقت واستئناف.',
-      f2B3: 'نظام الإنذار المبكر (Early Warning): يلتقط انحراف خلط الوقود أو ارتفاع الحرارة أو هبوط الجهد مبكراً قبل إضاءة لمبة Check Engine.',
+      f2Line2: 'كل مؤشر أمام عينيك.',
+      f2Desc: 'شاشة عدادات أنيقة بمظهرين (نهاري وليلي) ووضع أفقي ملء الشاشة، تتابع لك حالة المحرك والبطارية والوقود مع تنبيهات مبكرة قبل ما تتعطل على الطريق.',
+      f2B1: 'متابعة حية لأهم مؤشرات السيارة: سرعة المحرك والسيارة، حرارة الموتور، شحن البطارية، كفاءة الوقود، وحمل المحرك.',
+      f2B2: 'قمرة قيادة بمظهرين (نهاري وليلي HUD) مع وضع أفقي ملء الشاشة، أقصى سرعة، مدة الرحلة، وإيقاف مؤقت/استئناف.',
+      f2B3: 'تنبيهات مبكرة قبل تفاقم العطل: ينبهك عند ارتفاع الحرارة أو ضعف البطارية أو خلل الوقود قبل ما تتعطل على الطريق.',
 
       cockpitHeading: 'جرّب مظهر قمرة القيادة المزدوج',
-      cockpitSub: 'بدّل بين الوضع الليلي (Night HUD) للقيادة المسائية والوضع النهاري الواضح.',
+      cockpitSub: 'بدّل بين الوضع الليلي للقيادة المسائية والوضع النهاري الواضح.',
       skinDarkBtn: 'الوضع الليلي HUD',
       skinLightBtn: 'الوضع النهاري',
 
+      chip1: 'سرعة السيارة',
+      chip2: 'دورات المحرك',
+      chip3: 'حرارة الموتور',
+      chip4: 'شحن البطارية',
+      chip5: 'حمل المحرك',
+      chip6: 'كفاءة الوقود',
+      chip7: 'أقصى سرعة',
+      chip8: 'مدة الرحلة',
+      chip9: 'الإنذار المبكر',
+
       zoomHint: 'اضغط على الصورة للتكبير',
 
-      bandLine1: 'يعمل أوفلاين بثبات.',
-      bandLine2: 'ويحمي قرارك الميكانيكي.',
-      bandDesc: 'عند انقطاع الإنترنت لا يقوم التطبيق بأي تخمين أو تلفيق — يعرض أكواد الأعطال المقروءة وقواعد RuleEngine الحقيقية فقط مع زر إعادة المحاولة. كما يبدّل بسلاسة عبر IObdRepository بين جهاز ESP32 BLE الحقيقي والمحاكي الداخلي.',
-      pb1: 'Zero-Hallucination AI',
-      pb2: 'ESP32 BLE (0000FFE0)',
-      pb3: '20-byte MTU Reassembly',
-      pb4: 'Offline RuleEngine',
+      bandLine1: 'بدون تخمين. وحتى بدون نت.',
+      bandLine2: 'قرارك مع سيارتك بأمان.',
+      bandDesc: 'حتى لو انقطع الإنترنت على الطريق، يقرأ التطبيق حالة سيارتك ويعرض التحذيرات الحقيقية فقط بدون أي تخمين — ويوضح لك هل تكمل القيادة بأمان أم تحتاج للفحص فوراً.',
+      pb1: 'يعمل بدون إنترنت',
+      pb2: 'فصل الحقيقة عن التوقع',
+      pb3: 'تنبيهات سلامة فورية',
+      pb4: 'تجربة فورية بدون سيارة',
 
       tabSectionTitle: 'أكثر من مجرد قارئ أعطال.',
       tabWorkshops: 'مراكز الصيانة',
-      tabHistory: 'المرآب والسجل',
-      tabDevice: 'جهازي و BLE',
+      tabHistory: 'سياراتي والسجل',
+      tabDevice: 'التوصيل والمحاكي',
       tabAccount: 'الحساب والخصوصية',
 
       scenTitle: 'جرّب 16 سيناريو أعطال فوراً.',
-      scenLead: 'لا تحتاج سيارة أو وصلة OBD لتجربة التطبيق — اختر أي سيناريو من المحاكي المدمج وشاهد القراءات الحية وتحليل الذكاء الاصطناعي فوراً.',
+      scenLead: 'لا تحتاج سيارة أو جهاز فحص لتجربة التطبيق — اختر أي حالة من المحاكي المدمج وشاهد التنبيهات والتقرير فوراً.',
       sfAll: 'الكل (16)',
       sfCritical: 'حرج',
       sfWarning: 'تحذير',
-      sfInfo: 'معلومة',
+      sfInfo: 'تنبيه',
       sfHealthy: 'سليم',
 
-      gridLine1: 'تفاصيل هندسية ',
-      gridLine2: 'تضمن لك الجودة.',
-      g1T: 'بروتوكول ESP32 BLE مخصص',
-      g1D: 'خدمة GATT 0000FFE0 مع Esp32BleFrameParser لإعادة تجميع حزم JSON المقسّمة على شرائح 20 بايت بدون فقدان أي قراءة.',
-      g2T: 'عربي RTL / إنجليزي LTR + وحدات مرنة',
-      g2D: 'تبديل فوري للغة ووحدات المسافة (km / mi) والحرارة (°C / °F) تُطبَّق تلقائياً على جميع المركبات المتصلة.',
-      g3T: 'خلفية سحابية متكاملة',
-      g3D: 'مزامنة عبر Supabase (Auth + PostgREST + Storage) مع محرك ذكاء اصطناعي هجين مستضاف على Vercel.',
-      g4T: 'معمارية نظيفة و110 اختبار آلي',
-      g4D: 'Feature-First Clean Architecture من 10 وحدات باستخدام Cubit وget_it وResult مع تحليل استاتيكي خالٍ من الأخطاء.',
+      gridLine1: 'وكل التفاصيل الصغيرة ',
+      gridLine2: 'التي تريحك يومياً.',
+      g1T: 'تجربة فورية بدون سيارة',
+      g1D: '16 سيناريو جاهز لتجربة كل شاشات التطبيق فوراً حتى لو لم يكن معك جهاز فحص.',
+      g2T: 'عربي وإنجليزي + وحداتك المفضلة',
+      g2D: 'بدّل اللغة ووحدات المسافة (كم / ميل) والحرارة (°C / °F) بلمسة واحدة.',
+      g3T: 'خصوصية وأمان كامل',
+      g3D: 'بيانات سياراتك وسجل فحوصاتك محفوظة ومشفرة، مع تحكم كامل في حسابك وإشعاراتك.',
+      g4T: 'بسيط، واضح، ومجاني للتجربة',
+      g4D: 'مصمم للسائق العادي بلغة سهلة وبعيدة عن التعقيد التقني، وجاهز للتثبيت المباشر.',
 
       faqTitle: 'الأسئلة الشائعة',
-      q1: 'هل أحتاج سيارة أو جهاز OBD لتجربة التطبيق؟',
-      a1: 'لا! يضم التطبيق محاكياً داخلياً يحتوي على 16 سيناريو أعطال واقعي (بالإضافة إلى سيناريو سيارة سليمة)، ما يتيح لك تجربة الفحص والقراءات الحية والذكاء الاصطناعي فوراً.',
-      q2: 'كيف أوصل جهاز الفحص بالسيارة؟',
-      a2: 'وصّل محول ESP32 BLE OBD-II بمنفذ الـ 16 طرفاً أسفل عجلة القيادة، وأدر مفتاح التشغيل، ثم افتح صفحة «جهازي» داخل التطبيق للاقتران عبر البلوتوث خلال ثوانٍ.',
+      q1: 'هل أحتاج سيارة أو جهاز فحص لتجربة التطبيق؟',
+      a1: 'لا! يحتوي التطبيق على 16 تجربة جاهزة لمختلف الأعطال (بالإضافة إلى حالة سيارة سليمة)، حتى تستكشف كل المميزات والتقارير فوراً من هاتفك.',
+      q2: 'كيف أوصل التطبيق بسيارتي؟',
+      a2: 'وصّل جهاز فحص السيارة (OBD) بمنفذ الفحص أسفل عجلة القيادة، شغّل السيارة، ثم اختر التوصيل بالبلوتوث من صفحة «جهازي» داخل التطبيق خلال ثوانٍ.',
       q3: 'ماذا يحدث إذا انقطع الإنترنت أثناء الفحص؟',
-      a3: 'يستمر التطبيق في قراءة الأكواد والحساسات الحية وتشغيل قواعد السلامة الحتمية (RuleEngine) 100% أوفلاين بدون أي تخمين، مع تنبيه واضح لوضع عدم الاتصال وزر إعادة المحاولة.',
-      q4: 'كيف أثبّت ملف الـ APK على هاتفي الأندرويد؟',
+      a3: 'يستمر التطبيق في قراءة حالة السيارة وعرض تنبيهات الأمان الأساسية بدون إنترنت وبدون أي تخمين، مع إمكانية إعادة التحليل الذكي فور عودة الشبكة.',
+      q4: 'كيف أثبّت التطبيق على هاتفي الأندرويد؟',
       a4: 'اضغط على زر «تحميل APK للأندرويد» أو امسح رمز الـ QR بكاميرا هاتفك، ثم افتح الملف واسمح بالتثبيت من مصادر غير معروفة عند الطلب، واضغط تثبيت.',
-      q5: 'هل هذا هو المنتج النهائي أم نسخة تجريبية؟',
-      a5: 'الإصدار الحالي v1.0.0 هو نموذج أولي عامل (Working Prototype / Demo) جاهز للتجربة والتقييم التقني. يرجى دائماً مراجعة فني سيارات معتمد قبل استبدال أي قطعة.',
+      q5: 'هل هذا هو الإصدار النهائي أم نسخة تجريبية؟',
+      a5: 'الإصدار الحالي نسخة تجريبية مجانية جاهزة للاستكشاف والتجربة. ويُنصح دائماً بمراجعة فني سيارات معتمد قبل استبدال أي قطعة.',
 
       ctaLine1: 'جرّب OBD Vision الآن.',
-      ctaLine2: 'حمّل نسخة Android APK مجاناً.',
-      ctaDesc: 'نسخة v1.0.0 جاهزة للتثبيت الفوري على أجهزة أندرويد — مزودة بـ 16 سيناريو محاكاة لاختبار جميع المميزات بدون سيارة.',
-      ctaBtn: 'تحميل OBD-Vision-v1.0.0.apk',
-      spec1: 'v1.0.0 (Build 1)',
+      ctaLine2: 'حمّل نسخة الأندرويد مجاناً.',
+      ctaDesc: 'نسخة تجريبية جاهزة للتثبيت المباشر على هاتفك — مع 16 سيناريو محاكاة لاكتشاف كل مميزات التطبيق فوراً بدون سيارة.',
+      ctaBtn: 'تحميل التطبيق (APK)',
+      spec1: 'v1.0.0',
       spec2: '61.1 MB',
       spec3: 'Android 8.0+',
-      spec4: '16 سيناريو جاهز',
+      spec4: '16 تجربة جاهزة',
       installNote: 'طريقة التثبيت: حمّل الملف ← فعّل التثبيت من مصادر غير معروفة عند الطلب ← ثبّت وجرّب المحاكي فوراً.',
-      qrHint: 'امسح الكود بكاميرا هاتفك لتحميل ملف الـ APK مباشرة',
+      qrHint: 'امسح الكود بكاميرا هاتفك للتحميل المباشر',
 
-      footerCopy: '© 2026 OBD Vision — تطوير المهندس مؤمن سالمان. نسخة بروتوتايب تجريبية.',
+      footerCopy: '© 2026 OBD Vision — تطوير المهندس مؤمن سالمان. نسخة تجريبية مجانية.',
       footerDev: 'موقع المطوّر',
       footerGithub: 'حساب GitHub',
       footerContact: 'تواصل معنا',
@@ -128,110 +138,120 @@
     },
     en: {
       brandName: 'OBD Vision',
-      navDiagnosis: 'AI Diagnosis',
-      navCockpit: 'Cockpit HUD',
+      navDiagnosis: 'Smart Scan',
+      navCockpit: 'Cockpit',
       navExplore: 'Features',
-      navScenarios: 'Scenarios',
+      navScenarios: 'Try Scenarios',
       navFaq: 'FAQ',
-      navDownload: 'Download APK',
+      navDownload: 'Download App',
 
-      heroPill: 'Working Prototype • Android APK v1.0.0',
-      heroLine1: 'Diagnose your car.',
-      heroLine2: 'Clearly, even offline.',
-      heroDesc: 'Read live OBD-II trouble codes and ECU telemetry over ESP32 BLE or the built-in simulator, backed by an offline deterministic RuleEngine and safety-bounded Hybrid AI — fully bilingual in Arabic and English.',
+      heroPill: 'Free Preview • Android App',
+      heroLine1: 'Understand your car.',
+      heroLine2: 'Simply, even offline.',
+      heroDesc: "Understand your car's warning lights and monitor engine health, battery, and temperature live over Bluetooth — or try 16 ready-made scenarios right away without a car, in Arabic and English.",
       btnDownloadSub: 'Direct Download • 61.1 MB',
       btnDownloadMain: 'Download Android APK',
-      heroSecondaryBtn: 'Explore Cockpit HUD',
-      metaAndroid: 'Android 8.0+ (API 26)',
-      metaLang: 'Arabic RTL / English LTR',
-      metaSim: '16 Built-in Simulator Scenarios',
+      heroSecondaryBtn: 'Explore Cockpit',
+      metaAndroid: 'Android 8.0+',
+      metaLang: 'Arabic & English',
+      metaSim: '16 Ready Scenarios — No Car',
 
-      toast1Sub: 'ESP32 BLE + Simulator',
+      toast1Sub: 'Bluetooth + Simulator',
       toast1Title: '16 Scenarios — No Car Needed',
-      toast2Sub: 'Safety-First AI',
-      toast2Title: 'Instant Offline RuleEngine',
+      toast2Sub: 'Safe & Clear Diagnosis',
+      toast2Title: 'Instant Checks Even Offline',
 
-      f1Line1: 'Clear fault codes.',
-      f1Line2: 'Zero guessing or hallucination.',
-      f1Desc: 'A guided 3-step scan that strictly separates measured sensor facts from AI hypotheses, displaying severity, confidence ranking, and the recommended next inspection step.',
-      f1Item1T: '3-Step Guided Scan + 27 Sensors',
-      f1Item1D: 'Pre-scan safety checklist, standard SAE trouble codes (P / C / B / U), and live scan progress up to the complete report.',
-      f1Item2T: 'Hybrid Analysis + Root-Cause Ranking',
-      f1Item2D: 'Combines an on-device RuleEngine with Vercel Hybrid AI to rank likely causes, confidence scores, and next checks with a clear safety disclaimer.',
-      f1Item3T: 'Facts vs. Inference + Report Export',
-      f1Item3D: 'Explicit badges separate Measured Sensor data from AI Inference, with one-tap report copying and sharing for mechanics.',
+      f1Line1: 'Warning lights explained.',
+      f1Line2: 'No guesswork or confusion.',
+      f1Desc: 'A simple 3-step guided scan that explains warning lights in plain language, shows urgency, and tells you what to check next before visiting a workshop.',
+      f1Item1T: 'Simple 3-Step Full Scan',
+      f1Item1D: 'Quick safety checklist, 27 live vehicle checks, and a clear report ready in seconds.',
+      f1Item2T: 'Smart Root-Cause Guidance',
+      f1Item2D: 'Ranks the most likely causes by confidence and suggests your practical next step before replacing any part.',
+      f1Item3T: 'Facts vs. Estimates + Easy Sharing',
+      f1Item3D: 'Clearly separates actual car readings from smart estimates, with one-tap report sharing for your mechanic.',
 
       f2Line1: 'Interactive cockpit.',
-      f2Line2: 'Every sensor at a glance.',
-      f2Desc: 'A dual-skin instrument cluster (Daylight & Night HUD) with fullscreen landscape mode, real-time engine/electrical/fuel monitoring, and early-warning drift detection.',
-      f2B1: '11+ live OBD-II PIDs: RPM, Speed, Coolant Temp, Battery/Alternator Voltage, Engine Load, STFT/LTFT, TPS, MAP, MAF, IAT, and Timing Advance.',
-      f2B2: 'Dual-Skin Cockpit (Daylight & Night HUD) with fullscreen landscape view, max speed, trip duration, and pause/resume controls.',
-      f2B3: 'Early Warning alerts spot abnormal coolant rise, voltage drops, or fuel-trim drifts before a formal Check Engine light triggers.',
+      f2Line2: 'Every gauge in sight.',
+      f2Desc: 'Clean Daylight and Night HUD gauges with fullscreen landscape mode, tracking engine health, battery, and fuel with early alerts before breakdowns happen.',
+      f2B1: 'Live tracking for what matters: speed, engine RPM, coolant temperature, battery charge, fuel efficiency, and engine load.',
+      f2B2: 'Dual-style Cockpit (Daylight & Night HUD) with fullscreen landscape mode, max speed, trip timer, and pause/resume.',
+      f2B3: 'Early Warning alerts catch overheating, weak charging, or fuel issues before you get stranded on the road.',
 
-      cockpitHeading: 'Try the Dual-Skin Cockpit HUD',
-      cockpitSub: 'Switch between Night HUD for evening drives and the crisp Daylight cluster.',
+      cockpitHeading: 'Try the Dual Cockpit Look',
+      cockpitSub: 'Switch between Night HUD for evening drives and the crisp Daylight view.',
       skinDarkBtn: 'Night HUD',
       skinLightBtn: 'Daylight',
 
+      chip1: 'Vehicle Speed',
+      chip2: 'Engine RPM',
+      chip3: 'Coolant Temp',
+      chip4: 'Battery Charge',
+      chip5: 'Engine Load',
+      chip6: 'Fuel Efficiency',
+      chip7: 'Max Speed',
+      chip8: 'Trip Time',
+      chip9: 'Early Alerts',
+
       zoomHint: 'Click screenshot to zoom',
 
-      bandLine1: 'Rock-solid offline.',
-      bandLine2: 'Built to protect real decisions.',
-      bandDesc: 'When internet drops, OBD Vision never fabricates causes — it displays only verified DTCs and deterministic RuleEngine alerts with a retry control. Dual-mode IObdRepository seamlessly switches between live ESP32 BLE hardware and the 16-scenario simulator.',
-      pb1: 'Zero-Hallucination AI',
-      pb2: 'ESP32 BLE (0000FFE0)',
-      pb3: '20-byte MTU Reassembly',
-      pb4: 'Offline RuleEngine',
+      bandLine1: 'No guessing. Even offline.',
+      bandLine2: 'Confident decisions on the road.',
+      bandDesc: 'Even if you lose signal on the road, the app keeps reading your car and shows only verified safety warnings with zero guesswork — helping you know whether it is safe to keep driving.',
+      pb1: 'Works Offline',
+      pb2: 'Facts vs. Estimates',
+      pb3: 'Instant Safety Alerts',
+      pb4: 'Try Without a Car',
 
       tabSectionTitle: 'More than a code reader.',
       tabWorkshops: 'Service Centers',
-      tabHistory: 'Garage & History',
-      tabDevice: 'My Device & BLE',
+      tabHistory: 'My Cars & History',
+      tabDevice: 'Connect & Demo',
       tabAccount: 'Account & Privacy',
 
-      scenTitle: 'Test 16 fault scenarios right now.',
-      scenLead: 'No car or OBD dongle required — pick any built-in simulator scenario to see live telemetry, RuleEngine checks, and AI diagnosis immediately.',
+      scenTitle: 'Try 16 car scenarios right now.',
+      scenLead: 'No car or scanner required — pick any built-in scenario to see alerts, gauges, and clear reports immediately.',
       sfAll: 'All (16)',
       sfCritical: 'Critical',
       sfWarning: 'Warning',
       sfInfo: 'Info',
       sfHealthy: 'Healthy',
 
-      gridLine1: 'Engineering details ',
-      gridLine2: 'that earn trust.',
-      g1T: 'Custom ESP32 BLE Protocol',
-      g1D: 'GATT 0000FFE0 with Esp32BleFrameParser reassembling fragmented 20-byte MTU JSON packets without dropping readings.',
-      g2T: 'AR RTL / EN LTR + Smart Units',
-      g2D: 'Instant language switching and km/mi, °C/°F unit preferences synced automatically across every connected vehicle.',
-      g3T: 'Supabase + Vercel AI Cloud',
-      g3D: 'Cloud sync via Supabase (Auth + PostgREST + Storage) paired with a dedicated Hybrid AI microservice on Vercel.',
-      g4T: 'Clean Architecture & 110 Tests',
-      g4D: '10-module Feature-First Clean Architecture using Cubit, get_it, and Result with zero static analysis issues.',
+      gridLine1: 'And every small detail ',
+      gridLine2: 'built for daily drives.',
+      g1T: 'Try Instantly Without a Car',
+      g1D: '16 ready-made scenarios let you explore every screen right away even without a scanner.',
+      g2T: 'Arabic & English + Your Units',
+      g2D: 'Switch language, distance (km / mi), and temperature (°C / °F) in one tap.',
+      g3T: 'Private & Secure',
+      g3D: 'Your vehicles and scan logs stay encrypted and protected, with full control over your account and alerts.',
+      g4T: 'Simple, Clear & Free to Try',
+      g4D: 'Designed for everyday drivers in plain language — free of jargon and ready to install.',
 
       faqTitle: 'Frequently Asked Questions',
-      q1: 'Do I need a car or OBD adapter to test the app?',
-      a1: 'No! The built-in simulator ships with 16 realistic fault scenarios (plus a healthy baseline), letting you test every scan, HUD view, and AI report right away.',
-      q2: 'How do I connect the scanner to a real car?',
-      a2: 'Plug an ESP32 BLE OBD-II adapter into the 16-pin port under the steering wheel, turn on ignition, and pair directly from the My Device tab inside the app.',
+      q1: 'Do I need a car or scanner to try the app?',
+      a1: 'No! The app includes 16 built-in car scenarios (plus a healthy car check) so you can try every feature and report right on your phone.',
+      q2: 'How do I connect the app to my car?',
+      a2: 'Plug an OBD scanner into the port under your steering wheel, start the car, and pair via Bluetooth from the My Device page in seconds.',
       q3: 'What happens if I lose internet during a scan?',
-      a3: 'OBD Vision keeps reading live sensors and running deterministic RuleEngine safety rules 100% offline with zero hallucinated guesses, plus a clear offline notice and retry button.',
-      q4: 'How do I install the APK on Android?',
-      a4: 'Tap Download Android APK or scan the QR code on your phone, allow installing from unknown sources if prompted, and tap Install.',
-      q5: 'Is this the final production app or a demo prototype?',
-      a5: 'v1.0.0 is a working prototype/demo built for evaluation and demonstration. Always verify repairs with a certified mechanic before replacing parts.',
+      a3: 'The app keeps reading your car and showing essential safety alerts completely offline without guessing. You can refresh smart analysis once you are back online.',
+      q4: 'How do I install the app on Android?',
+      a4: 'Tap Download Android APK or scan the QR code with your camera, allow installing from unknown sources if asked, and tap Install.',
+      q5: 'Is this the final release or a preview?',
+      a5: 'This is a free preview build ready to explore and test. Always confirm repairs with a certified mechanic before replacing any part.',
 
       ctaLine1: 'Try OBD Vision today.',
-      ctaLine2: 'Download the Android APK free.',
-      ctaDesc: 'v1.0.0 is ready to install on Android — includes 16 built-in simulator scenarios to explore every feature without a car.',
-      ctaBtn: 'Download OBD-Vision-v1.0.0.apk',
-      spec1: 'v1.0.0 (Build 1)',
+      ctaLine2: 'Download free for Android.',
+      ctaDesc: 'Ready to install directly on your phone — includes 16 built-in scenarios so you can explore everything without a car.',
+      ctaBtn: 'Download App (APK)',
+      spec1: 'v1.0.0',
       spec2: '61.1 MB',
       spec3: 'Android 8.0+',
       spec4: '16 Ready Scenarios',
-      installNote: 'How to install: 1) Download the APK  •  2) Allow "Install from unknown sources" if asked  •  3) Open and try the simulator immediately.',
-      qrHint: 'Scan with your phone camera to download the APK directly',
+      installNote: 'How to install: Download the file → Allow install from unknown sources if asked → Open and try the simulator right away.',
+      qrHint: 'Scan with your phone camera to download directly',
 
-      footerCopy: '© 2026 OBD Vision — Built by Eng. Momen Salman. Working prototype release.',
+      footerCopy: '© 2026 OBD Vision — Built by Eng. Momen Salman. Free preview build.',
       footerDev: 'Developer Website',
       footerGithub: 'GitHub',
       footerContact: 'Contact',
@@ -250,122 +270,122 @@
       workshops: {
         eyebrow: 'مراكز الصيانة وتتبع الإصلاح',
         title: 'اعثر على المركز المناسب وتابع إصلاح سيارتك لحظة بلحظة',
-        desc: 'تصفّح مراكز الصيانة المعتمدة بالقائمة أو الخريطة مع فلترة ذكية، واحجز موعدك مع إرفاق تقرير التشخيص تلقائياً.',
+        desc: 'تصفّح مراكز الصيانة المعتمدة بالقائمة أو الخريطة، واحجز موعدك مع إرفاق تقرير الفحص تلقائياً.',
         bullets: [
-          'خريطة + قائمة المراكز مع فلترة (الأقرب / المفتوح الآن / الأعلى تقييماً)',
-          'حجز موعد بالتقويم والفترات الزمنية مع مشاركة تقرير الأعطال تلقائياً',
+          'قائمة وخريطة المراكز مع فلترة (الأقرب / المفتوح الآن / الأعلى تقييماً)',
+          'حجز موعد بالتقويم والفترات الزمنية وإرفاق التقرير تلقائياً',
           'متتبع مراحل الإصلاح الـ 5 (استلام ← تشخيص ← إصلاح ← فحص ← جاهز)'
         ],
         img: './media/phones/workshops_ar.webp',
         alt: 'شاشة مراكز الصيانة وتتبع الإصلاح في OBD Vision'
       },
       history: {
-        eyebrow: 'المرآب السحابي وسجل الفحوصات',
-        title: 'سجل تشخيصي كامل لكل مركبة برقم الشاسيه VIN',
-        desc: 'أدر عدة مركبات في مرآب واحد مع مزامنة سحابية عبر Supabase وسجل فحوصات مصنّف وقابل للتصدير.',
+        eyebrow: 'سياراتي وسجل الفحوصات',
+        title: 'كل سياراتك وسجل فحوصاتها في مكان واحد',
+        desc: 'أضف أكثر من سيارة بسهولة، واحفظ سجل الفحوصات مصنفاً ومرتباً للرجوع إليه أو مشاركته مع الفني وقت الحاجة.',
         bullets: [
-          'إدارة عدة مركبات مع رقم الشاسيه VIN (17 خانة)، نوع الوقود، والمسافة',
-          'تصنيف تلقائي للفحوصات: الكل / الأعطال / الدورية / الرحلات',
-          'تصدير ومشاركة ملخص السجل وتقارير الفحص بنقرة واحدة'
+          'إضافة وإدارة عدة سيارات ببياناتها الأساسية والمسافة المقطوعة',
+          'سجل فحوصات مصنّف: الكل / الأعطال / الدورية / الرحلات',
+          'حفظ سحابي آمن ومشاركة التقرير للفني بنقرة واحدة'
         ],
         img: './media/phones/history_ar.webp',
         alt: 'شاشة سجل الفحوصات في OBD Vision'
       },
       device: {
-        eyebrow: 'جهازي وبروتوكول ESP32 BLE',
-        title: 'تحكم كامل بين السيارة الحقيقية والمحاكي الداخلي',
-        desc: 'بدّل بلمسة واحدة بين محول ESP32 BLE ومحاكي الـ 16 سيناريو، مع فحص حالة محرك الذكاء الاصطناعي والـ Firmware.',
+        eyebrow: 'التوصيل السريع والمحاكي الذكي',
+        title: 'وصّل بسيارتك أو جرّب 16 حالة جاهزة بلمسة واحدة',
+        desc: 'توصيل سريع بجهاز فحص السيارة بالبلوتوث أو مسح الكود، مع إمكانية التبديل الفوري لوضع المحاكاة للتجربة بدون سيارة.',
         bullets: [
-          'دعم GATT 0000FFE0 مع إعادة تجميع حزم 20 بايت (Esp32BleFrameParser)',
-          'تفعيل الجهاز عبر مسح QR أو الرقم التسلسلي (14 خانة)',
-          'اختبار فوري لجاهزية محرك الذكاء الاصطناعي وتبديل السيناريو النشط'
+          'اقتران سريع بالبلوتوث أو عبر مسح رمز الجهاز المرفق',
+          'التبديل بلمسة واحدة بين سيارتك الحقيقية و16 سيناريو جاهز',
+          'تأكد من جاهزية التطبيق والاتصال قبل بدء أي فحص'
         ],
         img: './media/phones/device_ar.webp',
-        alt: 'شاشة جهازي وإعدادات ESP32 BLE في OBD Vision'
+        alt: 'شاشة جهازي والتوصيل والمحاكي في OBD Vision'
       },
       account: {
-        eyebrow: 'الحساب، اللغات، والخصوصية',
-        title: 'واجهة ثنائية اللغة مع تشفير كامل وامتثال GDPR',
-        desc: 'تسجيل دخول آمن بالبريد أو OTP أو Google، مع تحكم كامل بالإشعارات والوحدات وتنزيل البيانات أو حذف الحساب.',
+        eyebrow: 'الحساب، اللغة، والخصوصية',
+        title: 'سهل ومخصص لك مع حماية كاملة لبياناتك',
+        desc: 'دخول سريع بالبريد الإلكتروني أو جوجل، مع تحكم كامل في اللغة ووحدات القياس والإشعارات وحسابك.',
         bullets: [
-          'تبديل فوري بين العربية RTL والإنجليزية LTR ووحدات (km/mi ، °C/°F)',
-          'تنبيهات منفصلة للإنذار المبكر، التقارير، الحجوزات، وحماية التنبيهات الحرجة',
-          'تشفير كامل، دعم فني مدمج، تنزيل نسخة بياناتك، وحذف نهائي للحساب'
+          'تبديل فوري بين العربية والإنجليزية ووحدات (كم/ميل و°C/°F)',
+          'تنبيهات مخصصة مع بقاء تحذيرات السلامة المهمة مفعلة دائماً',
+          'حماية كاملة لبياناتك مع خيار تنزيل نسخة منها أو حذف الحساب'
         ],
         img: './media/phones/profile_ar.webp',
-        alt: 'شاشة الحساب والإعدادات والخصوصية في OBD Vision'
+        alt: 'شاشة الحساب والخصوصية في OBD Vision'
       }
     },
     en: {
       workshops: {
         eyebrow: 'SERVICE CENTERS & TRACKING',
-        title: 'Find certified workshops and track every repair stage',
-        desc: 'Browse verified service centers in List or Map view with smart filters, then book with your diagnostic report attached automatically.',
+        title: 'Find trusted workshops and track every repair step',
+        desc: 'Browse certified service centers in List or Map view, then book an appointment with your report attached automatically.',
         bullets: [
           'List & Map views with filters (Nearest, Open Now, Highest Rated)',
-          'Calendar & time-slot booking with automatic pre-scan report attachment',
+          'Calendar & time-slot booking with automatic report attachment',
           '5-stage live repair tracker (Received → Ready for Pickup)'
         ],
         img: './media/phones/workshops_ar.webp',
         alt: 'Service centers screen in OBD Vision'
       },
       history: {
-        eyebrow: 'CLOUD GARAGE & HISTORY',
-        title: 'Full diagnostic history per vehicle linked by VIN',
-        desc: 'Manage multiple cars in one Supabase-synced garage with filterable scan logs and one-tap summary export.',
+        eyebrow: 'MY CARS & SCAN HISTORY',
+        title: 'All your vehicles and scan logs in one place',
+        desc: 'Add multiple cars, keep every past check neatly organized, and share a summary with your mechanic anytime.',
         bullets: [
-          'Multi-vehicle garage with 17-char VIN, fuel type & mileage tracking',
-          'Filterable history tabs: All, Faults, Routine & Trips',
-          'One-tap copy and export of scan reports for technicians'
+          'Manage multiple cars with fuel type and mileage tracking',
+          'Organized filters: All, Faults, Routine & Trips',
+          'Secure cloud backup with one-tap report sharing'
         ],
         img: './media/phones/history_ar.webp',
-        alt: 'Diagnostic history screen in OBD Vision'
+        alt: 'Scan history screen in OBD Vision'
       },
       device: {
-        eyebrow: 'MY DEVICE & ESP32 BLE',
-        title: 'Switch seamlessly between live BLE hardware and simulator',
-        desc: 'Pair an ESP32 BLE OBD-II dongle or run any of 16 deterministic scenarios while monitoring AI engine health and firmware.',
+        eyebrow: 'EASY CONNECT & DEMO MODE',
+        title: 'Connect your car or try 16 ready scenarios in one tap',
+        desc: 'Quickly pair your Bluetooth car scanner or scan its code — or switch straight into demo mode without a car.',
         bullets: [
-          'Custom GATT 0000FFE0 with 20-byte MTU JSON frame reassembly',
-          'QR or 14-digit serial number activation & firmware check',
-          'Live AI engine health test and instant scenario switching'
+          'Fast Bluetooth pairing or quick QR code setup',
+          'One-tap switch between your real car and 16 ready scenarios',
+          'Quick connection check before starting any scan'
         ],
         img: './media/phones/device_ar.webp',
-        alt: 'My Device and ESP32 BLE screen in OBD Vision'
+        alt: 'My Device and demo mode screen in OBD Vision'
       },
       account: {
-        eyebrow: 'ACCOUNT, UNITS & PRIVACY',
-        title: 'Bilingual controls with encryption and GDPR tools',
-        desc: 'Sign in with email, 6-digit OTP, or Google, manage notification channels, export your data, or delete your account anytime.',
+        eyebrow: 'ACCOUNT, LANGUAGE & PRIVACY',
+        title: 'Tailored to you with complete control over your data',
+        desc: 'Sign in easily with email or Google, adjust language, units, and notifications, and manage your privacy anytime.',
         bullets: [
-          'Instant Arabic RTL / English LTR switching + km/mi & °C/°F units',
-          'Granular alert toggles with locked critical safety warnings',
-          'End-to-end encryption, built-in support, GDPR export & deletion'
+          'Instant Arabic / English switching plus km/mi & °C/°F units',
+          'Custom alerts with critical safety warnings always protected',
+          'Full privacy with options to download your data or delete your account'
         ],
         img: './media/phones/profile_ar.webp',
-        alt: 'Profile and privacy settings screen in OBD Vision'
+        alt: 'Account and privacy screen in OBD Vision'
       }
     }
   };
 
-  // All 16 real presets from simulation_scenario_catalog.dart
+  // All 16 real presets from the app, rewritten in plain everyday driver language
   var scenarios = [
-    { key: 'normal', code: 'OK', sev: 'healthy', ar: 'سيارة سليمة', en: 'Healthy vehicle', metrics: '90°C · 14.1V · 780 RPM' },
-    { key: 'overheating', code: 'P0217', sev: 'critical', ar: 'ارتفاع حرارة المحرك', en: 'Engine overheating', metrics: '116°C · 13.6V · Load 48%' },
-    { key: 'misfire', code: 'P0303', sev: 'warning', ar: 'تقطيع في السلندر 3', en: 'Cylinder 3 misfire', metrics: '95°C · LTFT +11.4%' },
-    { key: 'charging', code: 'P0562', sev: 'warning', ar: 'ضعف الشحن (الدينامو)', en: 'Charging system fault', metrics: '11.4V · 800 RPM' },
-    { key: 'vacuum_leak', code: 'P0171', sev: 'warning', ar: 'تسريب هواء (فاكيوم)', en: 'Vacuum leak (Lean)', metrics: 'STFT +12.6% · LTFT +22.4%' },
-    { key: 'catalyst', code: 'P0420', sev: 'warning', ar: 'كفاءة الشكمان (الكتلايزر)', en: 'Catalyst below threshold', metrics: '92°C · LTFT +4.1%' },
-    { key: 'maf_dirty', code: 'P0101', sev: 'warning', ar: 'حساس MAF متسخ', en: 'Dirty MAF sensor', metrics: 'STFT +9.8% · LTFT +16.5%' },
-    { key: 'fuel_delivery', code: 'P0171', sev: 'warning', ar: 'ضعف طلمبة البنزين / الفلتر', en: 'Weak fuel delivery', metrics: 'STFT +14.5% · LTFT +23.8%' },
-    { key: 'catalyst_lean', code: 'P0420 + P0171', sev: 'warning', ar: 'كتلايزر مع خلط فقير', en: 'P0420 with lean condition', metrics: 'STFT +10.2% · LTFT +19.4%' },
-    { key: 'egr_fault', code: 'P0401', sev: 'warning', ar: 'عطل صمام EGR', en: 'EGR insufficient flow', metrics: '96°C · LTFT -6.8%' },
-    { key: 'idle_fault', code: 'P0505', sev: 'warning', ar: 'عدم استقرار لفات الثبات', en: 'Idle control malfunction', metrics: '1120 RPM · Load 31%' },
-    { key: 'speed_sensor', code: 'P0500', sev: 'warning', ar: 'عطل حساس السرعة', en: 'Vehicle speed sensor fault', metrics: '1650 RPM · 0 km/h' },
-    { key: 'o2_slow', code: 'P0133', sev: 'info', ar: 'حساس الأكسجين بطيء', en: 'Slow upstream O2 sensor', metrics: 'STFT +6.4% · LTFT +8.2%' },
-    { key: 'thermostat', code: 'P0128', sev: 'info', ar: 'الثرموستات مفتوح باستمرار', en: 'Thermostat stuck open', metrics: '68°C · LTFT +6.0%' },
-    { key: 'evap_leak', code: 'P0442', sev: 'info', ar: 'تسريب نظام EVAP', en: 'EVAP small leak', metrics: '90°C · LTFT +3.4%' },
-    { key: 'sensor_iat', code: 'P0113', sev: 'info', ar: 'دائرة حساس حرارة الهواء', en: 'IAT sensor circuit high', metrics: '91°C · LTFT -5.1%' }
+    { key: 'normal', code: 'OK', sev: 'healthy', ar: 'سيارة سليمة', en: 'Healthy vehicle', metricsAr: '90°C • كل الأنظمة سليمة', metricsEn: '90°C • All systems healthy' },
+    { key: 'overheating', code: 'P0217', sev: 'critical', ar: 'ارتفاع حرارة المحرك', en: 'Engine overheating', metricsAr: 'حرارة 116°C • تحذير فوري', metricsEn: '116°C • Immediate stop alert' },
+    { key: 'misfire', code: 'P0303', sev: 'warning', ar: 'تقطيع في السلندر 3', en: 'Cylinder 3 misfire', metricsAr: 'اهتزاز المحرك • فحص البوجيهات', metricsEn: 'Engine shake • Check spark plug' },
+    { key: 'charging', code: 'P0562', sev: 'warning', ar: 'ضعف الشحن (الدينامو)', en: 'Charging system fault', metricsAr: 'البطارية 11.4V • شحن ضعيف', metricsEn: '11.4V battery • Weak charging' },
+    { key: 'vacuum_leak', code: 'P0171', sev: 'warning', ar: 'تسريب هواء (فاكيوم)', en: 'Vacuum leak', metricsAr: 'خلط وقود فقير • فحص الهواء', metricsEn: 'Lean fuel mix • Check air hoses' },
+    { key: 'catalyst', code: 'P0420', sev: 'warning', ar: 'كفاءة الشكمان (الكتلايزر)', en: 'Catalyst efficiency low', metricsAr: 'نظام العادم • فحص الكتلايزر', metricsEn: 'Exhaust system • Check catalyst' },
+    { key: 'maf_dirty', code: 'P0101', sev: 'warning', ar: 'حساس الهواء متسخ', en: 'Dirty airflow sensor', metricsAr: 'سحب أضعف • تنظيف حساس الهواء', metricsEn: 'Lower pull • Clean airflow sensor' },
+    { key: 'fuel_delivery', code: 'P0171', sev: 'warning', ar: 'ضعف طلمبة البنزين / الفلتر', en: 'Weak fuel delivery', metricsAr: 'ضغط وقود أقل • فحص الطلمبة', metricsEn: 'Low fuel supply • Check pump' },
+    { key: 'catalyst_lean', code: 'P0420 + P0171', sev: 'warning', ar: 'كتلايزر مع تسريب عادم/هواء', en: 'Catalyst with lean mix', metricsAr: 'عطل مزدوج • فحص الهواء والعادم', metricsEn: 'Dual alert • Check air & exhaust' },
+    { key: 'egr_fault', code: 'P0401', sev: 'warning', ar: 'عطل صمام العادم EGR', en: 'EGR flow issue', metricsAr: 'حرارة 96°C • فحص الصمام', metricsEn: '96°C • Inspect exhaust valve' },
+    { key: 'idle_fault', code: 'P0505', sev: 'warning', ar: 'عدم استقرار المحرك أثناء الوقوف', en: 'Unsteady idle speed', metricsAr: 'تذبذب واضح أثناء الثبات', metricsEn: 'Rough RPM when stopped' },
+    { key: 'speed_sensor', code: 'P0500', sev: 'warning', ar: 'عطل حساس السرعة', en: 'Speed sensor fault', metricsAr: 'قراءة السرعة متوقفة على 0', metricsEn: 'Speed reading stuck at 0' },
+    { key: 'o2_slow', code: 'P0133', sev: 'info', ar: 'حساس الأكسجين بطيء', en: 'Slow oxygen sensor', metricsAr: 'استجابة أبطأ • يؤثر على الاستهلاك', metricsEn: 'Slower response • Affects mileage' },
+    { key: 'thermostat', code: 'P0128', sev: 'info', ar: 'الثرموستات مفتوح باستمرار', en: 'Thermostat stuck open', metricsAr: '68°C • المحرك أبطأ في التسخين', metricsEn: '68°C • Engine warms slowly' },
+    { key: 'evap_leak', code: 'P0442', sev: 'info', ar: 'تسريب بخار الوقود', en: 'Fuel vapor small leak', metricsAr: 'افحص غطاء التانك أولاً', metricsEn: 'Check fuel cap first' },
+    { key: 'sensor_iat', code: 'P0113', sev: 'info', ar: 'حساس حرارة الهواء', en: 'Air temperature sensor', metricsAr: 'تنبيه بسيط • فحص الفيشة والحساس', metricsEn: 'Minor alert • Check connector' }
   ];
 
   function checkIconSvg() {
@@ -403,6 +423,8 @@
     });
     grid.innerHTML = filtered.map(function (s) {
       var title = currentLang === 'ar' ? s.ar : s.en;
+      var metrics = currentLang === 'ar' ? s.metricsAr : s.metricsEn;
+      var dirStyle = currentLang === 'ar' ? 'direction:rtl;text-align:right;' : 'direction:ltr;text-align:left;';
       return (
         '<article class="scenario-card">' +
           '<div class="scenario-top">' +
@@ -410,7 +432,7 @@
             '<span class="sev-badge sev-' + s.sev + '">' + sevLabels[s.sev] + '</span>' +
           '</div>' +
           '<div class="scenario-title">' + title + '</div>' +
-          '<div class="scenario-metrics">' + s.metrics + '</div>' +
+          '<div class="scenario-metrics" style="' + dirStyle + '">' + metrics + '</div>' +
         '</article>'
       );
     }).join('');
@@ -440,13 +462,9 @@
       if (langObj[key]) el.textContent = langObj[key];
     });
 
-    // Update hero/feature images cleanly
-    var heroImg = document.getElementById('heroPhoneImg');
-    var reportImg = document.getElementById('reportPhoneImg');
-    var liveImg = document.getElementById('livePhoneImg');
-    heroImg.src = './media/phones/home_ar.webp';
-    reportImg.src = './media/phones/report_ar.webp';
-    liveImg.src = './media/phones/live_ar.webp';
+    document.getElementById('heroPhoneImg').src = './media/phones/home_ar.webp';
+    document.getElementById('reportPhoneImg').src = './media/phones/report_ar.webp';
+    document.getElementById('livePhoneImg').src = './media/phones/live_ar.webp';
 
     renderTab();
     renderScenarios();
@@ -462,12 +480,10 @@
   }
 
   function closeLightbox() {
-    var box = document.getElementById('lightbox');
-    box.hidden = true;
+    document.getElementById('lightbox').hidden = true;
   }
 
   document.addEventListener('DOMContentLoaded', function () {
-    // Ensure download links always point to APK_URL
     document.querySelectorAll('[data-apk-link]').forEach(function (a) {
       a.href = APK_URL;
     });

@@ -5,6 +5,7 @@ Official bilingual (**Arabic RTL / English LTR**) showcase landing page and dire
 ## Live Links
 - **Landing Page (GitHub Pages):** https://dev-momensalman.github.io/obd-vision-landing/
 - **Direct Android APK Download (v1.0.0):** https://github.com/dev-momensalman/obd-vision-landing/releases/download/v1.0.0/OBD-Vision-v1.0.0.apk
+- **Source App Repository:** `dev-momensalman/OBD` *(🔒 Private)*
 
 ## Key Features Highlighted
 - Live **ECU telemetry** (11+ PIDs: RPM, Speed, Coolant Temp, Battery/Alternator Voltage, Engine Load, STFT/LTFT, Throttle, MAP, MAF, IAT, Timing Advance)
