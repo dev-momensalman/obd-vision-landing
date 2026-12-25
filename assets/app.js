@@ -421,7 +421,7 @@
     var img = document.getElementById('cockpitSkinImg');
     var isLight = currentCockpit === 'light';
     card.classList.toggle('is-light', isLight);
-    img.src = isLight ? './media/cockpit_light.webp' : './media/cockpit_dark.webp';
+    img.src = isLight ? './media/cockpit_light.webp' : './media/cockpit_hud_live.webp';
     document.querySelectorAll('.skin-btn').forEach(function (btn) {
       var active = btn.dataset.skin === currentCockpit;
       btn.classList.toggle('active', active);
@@ -440,19 +440,13 @@
       if (langObj[key]) el.textContent = langObj[key];
     });
 
-    // Update hero/feature images gracefully (use _en if present, fallback to _ar)
+    // Update hero/feature images cleanly
     var heroImg = document.getElementById('heroPhoneImg');
     var reportImg = document.getElementById('reportPhoneImg');
     var liveImg = document.getElementById('livePhoneImg');
-    if (currentLang === 'en' && window.__OBD_EN_SHOTS__) {
-      heroImg.src = './media/phones/home_en.webp';
-      reportImg.src = './media/phones/report_en.webp';
-      liveImg.src = './media/phones/cockpit_hud_ar.webp';
-    } else {
-      heroImg.src = './media/phones/home_ar.webp';
-      reportImg.src = './media/phones/report_ar.webp';
-      liveImg.src = './media/phones/cockpit_hud_ar.webp';
-    }
+    heroImg.src = './media/phones/home_ar.webp';
+    reportImg.src = './media/phones/report_ar.webp';
+    liveImg.src = './media/phones/live_ar.webp';
 
     renderTab();
     renderScenarios();
