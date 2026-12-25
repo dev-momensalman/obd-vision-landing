@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OBD Vision — تشخيص أعطال سيارتك بذكاء وحتى بدون إنترنت</title>
+  <meta name="description" content="OBD Vision — تطبيق تشخيص أعطال ومراقبة صحة المركبات للأندرويد عبر ESP32 BLE و16 سيناريو محاكاة مدمج، محرك قواعد فوري بدون نت، ذكاء اصطناعي هجين آمن، وقمرة قيادة بمظهرين نهاري وليلي HUD.">
+  <meta name="theme-color" content="#114AA6">
+  <link rel="canonical" href="https://dev-momensalman.github.io/obd-vision-landing/">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" href="./media/favicon.png">
+  <link rel="apple-touch-icon" href="./media/apple-touch-icon.png">
+  <link rel="preload" as="image" href="./media/phones/home_ar.webp" fetchpriority="high">
+
+  <!-- Open Graph & Twitter -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OBD Vision">
+  <meta property="og:title" content="OBD Vision — تشخيص أعطال المركبات بالذكاء الاصطناعي و ESP32 BLE">
+  <meta property="og:description" content="حمّل نسخة Android APK مجاناً: قراءات حية لأكثر من 11 مؤشر OBD-II، قمرة قيادة مزدوجة، 16 سيناريو محاكاة، وتحليل هجين بدون هلوسة.">
+  <meta property="og:image" content="https://dev-momensalman.github.io/obd-vision-landing/media/og-cover.jpg">
+  <meta property="og:url" content="https://dev-momensalman.github.io/obd-vision-landing/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="OBD Vision — تشخيص ذكي ومراقبة حية للمركبات">
+  <meta name="twitter:description" content="ESP32 BLE + 16 سيناريو محاكاة + RuleEngine أوفلاين + ذكاء اصطناعي هجين + قمرة قيادة HUD.">
+  <meta name="twitter:image" content="https://dev-momensalman.github.io/obd-vision-landing/media/og-cover.jpg">
+
+  <!-- Structured Data (Schema.org JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "MobileApplication",
+        "name": "OBD Vision",
+        "operatingSystem": "ANDROID",
+        "applicationCategory": "AutoAndVehiclesApplication",
+        "inLanguage": ["ar", "en"],
+        "softwareVersion": "1.0.0",
+        "url": "https://dev-momensalman.github.io/obd-vision-landing/",
+        "downloadUrl": "https://github.com/dev-momensalman/obd-vision-landing/releases/download/v1.0.0/OBD-Vision-v1.0.0.apk",
+        "image": "https://dev-momensalman.github.io/obd-vision-landing/media/og-cover.jpg",
+        "description": "AI-powered vehicle health & OBD-II diagnostics app with ESP32 BLE GATT support, 16 built-in simulator scenarios, offline deterministic RuleEngine, Hybrid AI root-cause ranking, and Dual-Skin Cockpit HUD.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "author": { "@id": "https://www.momen.info/#person" }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.momen.info/#person",
+        "name": "Momen Salman",
+        "alternateName": "مؤمن سالمان",
+        "url": "https://www.momen.info/",
+        "sameAs": [
+          "https://github.com/dev-momensalman",
+          "https://www.linkedin.com/in/momensalman/"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "هل أحتاج سيارة أو جهاز OBD لتجربة التطبيق؟",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "لا، يضم التطبيق محاكياً داخلياً يحتوي على 16 سيناريو أعطال واقعي لتجربة كافة المميزات فوراً."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "ماذا يحدث عند انقطاع الإنترنت؟",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "يعمل RuleEngine وقراءة الحساسات وأكواد الأعطال 100% أوفلاين بدون أي تخمين أو هلوسة."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <!-- Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/styles.css">
+  <script src="./assets/app.js" defer></script>
+</head>
+<body id="top">
+  <a href="#main-content" class="skip-link">تخطي إلى المحتوى</a>
+
+  <!-- 1. Sticky Frosted Minimal Navbar -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand-link">
+        <img src="./media/app_icon.png" alt="شعار OBD Vision" width="38" height="38" class="brand-icon">
+        <span class="brand-name" data-i18n="brandName">OBD Vision</span>
+      </a>
+
+      <nav class="nav-links" aria-label="التنقل الرئيسي">
+        <a href="#ai-diagnosis" data-i18n="navDiagnosis">التشخيص الذكي</a>
+        <a href="#cockpit" data-i18n="navCockpit">قمرة القيادة</a>
+        <a href="#explore" data-i18n="navExplore">المميزات</a>
+        <a href="#scenarios" data-i18n="navScenarios">السيناريوهات</a>
+        <a href="#faq" data-i18n="navFaq">الأسئلة</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="langToggleBtn" type="button" class="lang-btn" aria-label="تبديل اللغة">
+          <span id="langLabel">EN</span>
+        </button>
+        <a href="https://github.com/dev-momensalman/obd-vision-landing/releases/download/v1.0.0/OBD-Vision-v1.0.0.apk" data-apk-link class="nav-cta">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/>
+          </svg>
+          <span data-i18n="navDownload">تحميل APK</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- 2. Pure White Editorial Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span data-i18n="heroPill">بروتوتايب عامل • Android APK v1.0.0</span>
+          </div>
+
+          <h1 class="hero-title">
+            <span data-i18n="heroLine1">تشخيص سيارتك بذكاء.</span>
+            <span class="editorial-accent" data-i18n="heroLine2">بالملي، وحتى بدون نت.</span>
+          </h1>
+
+          <p class="hero-desc" data-i18n="heroDesc">
+            اقرأ أعطال كمبيوتر السيارة (OBD-II) والحساسات الحية عبر ESP32 BLE أو المحاكي الداخلي، مع محرك قواعد فوري بدون إنترنت وذكاء اصطناعي هجين يرتّب الأسباب الجذرية — بواجهة عربية وإنجليزية كاملة.
+          </p>
+
+          <div class="cta-row">
+            <a href="https://github.com/dev-momensalman/obd-vision-landing/releases/download/v1.0.0/OBD-Vision-v1.0.0.apk" data-apk-link class="btn-download">
+              <svg class="btn-download-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M17.523 15.341a.75.75 0 11-.75-.75.75.75 0 01.75.75zm-11.046 0a.75.75 0 11-.75-.75.75.75 0 01.75.75zm11.405-6.02l1.997-3.46a.416.416 0 00-.152-.567.416.416 0 00-.568.152L17.136 8.95a11.797 11.797 0 00-10.272 0L4.841 5.446a.416.416 0 00-.568-.152.416.416 0 00-.152.567l1.997 3.46C2.688 11.186.343 14.658 0 18.761h24c-.343-4.103-2.688-7.575-6.118-9.44z"/>
+              </svg>
+              <span class="btn-download-text">
+                <span class="btn-download-sub" data-i18n="btnDownloadSub">تحميل مباشر • 61.1 MB</span>
+                <span class="btn-download-main" data-i18n="btnDownloadMain">تحميل APK للأندرويد</span>
+              </span>
+            </a>
+
+            <a href="#cockpit" class="btn-secondary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 12l4-3M8 16h8"/>
+              </svg>
+              <span data-i18n="heroSecondaryBtn">استكشف قمرة القيادة</span>
+            </a>
+          </div>
+
+          <div class="hero-meta">
+            <span class="hero-meta-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              <span data-i18n="metaAndroid">Android 8.0+ (API 26)</span>
+            </span>
+            <span class="hero-meta-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              <span data-i18n="metaLang">عربي RTL / English LTR</span>
+            </span>
+            <span class="hero-meta-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              <span data-i18n="metaSim">16 سيناريو محاكاة مدمج</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="phone-stage">
+            <div class="float-toast float-toast-top">
+              <span class="toast-dot toast-dot-mint" aria-hidden="true"></span>
+              <span class="toast-copy">
+                <span class="toast-sub" data-i18n="toast1Sub">ESP32 BLE + محاكي</span>
+                <span class="toast-title" data-i18n="toast1Title">16 سيناريو جاهز بدون سيارة</span>
+              </span>
+            </div>
+
+            <button type="button" class="phone-zoom-btn" data-zoom aria-label="تكبير لقطة الشاشة الرئيسية">
+              <img id="heroPhoneImg" src="./media/phones/home_ar.webp" alt="الشاشة الرئيسية لتطبيق OBD Vision" width="520" height="1098" fetchpriority="high" decoding="async" class="phone-img-hero phone-shadow">
+            </button>
+
+            <div class="float-toast float-toast-bottom">
+              <span class="toast-dot toast-dot-blue" aria-hidden="true"></span>
+              <span class="toast-copy">
+                <span class="toast-sub" data-i18n="toast2Sub">ذكاء اصطناعي آمن</span>
+                <span class="toast-title" data-i18n="toast2Title">RuleEngine فوري بدون نت</span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Feature Section 1: Hybrid AI Diagnosis & 3-Step Guided Scan -->
+    <section id="ai-diagnosis" class="section bg-surface">
+      <div class="container section-grid">
+        <div class="section-copy">
+          <h2 class="section-title">
+            <span data-i18n="f1Line1">أكواد الأعطال واضحة.</span>
+            <span class="editorial-accent" data-i18n="f1Line2">بلا تخمين وبلا هلوسة.</span>
+          </h2>
+          <p class="section-lead" data-i18n="f1Desc">
+            فحص إرشادي من 3 خطوات يفصل تماماً بين القراءات الفعلية من الحساسات واستنتاجات الذكاء الاصطناعي، ويعرض درجة الخطورة والخطوة القادمة المقترحة بلغة بسيطة.
+          </p>
+
+          <div class="feature-list">
+            <div class="feature-row">
+              <div class="feature-icon-box" aria-hidden="true">🩺</div>
+              <div>
+                <h3 data-i18n="f1Item1T">فحص إرشادي من 3 خطوات + 27 حساساً</h3>
+                <p data-i18n="f1Item1D">قائمة أمان قبل المسح، قراءة أكواد SAE القياسية (P / C / B / U)، ومتابعة مباشرة لتقدم الفحص حتى إصدار التقرير الكامل.</p>
+              </div>
+            </div>
+
+            <div class="feature-row">
+              <div class="feature-icon-box" aria-hidden="true">🧠</div>
+              <div>
+                <h3 data-i18n="f1Item2T">تحليل هجين + ترتيب الأسباب الجذرية</h3>
+                <p data-i18n="f1Item2D">يجمع بين RuleEngine الحتمي على الهاتف ومحرك Vercel Hybrid AI لترتيب الأسباب المحتملة بنسبة الثقة وخطوات الفحص مع تنبيه سلامة واضح.</p>
+              </div>
+            </div>
+
+            <div class="feature-row">
+              <div class="feature-icon-box" aria-hidden="true">🛡️</div>
+              <div>
+                <h3 data-i18n="f1Item3T">فصل القياس عن الاستنتاج + تصدير التقرير</h3>
+                <p data-i18n="f1Item3D">شارات واضحة تميّز «قياس مباشر من الحساسات» عن «استنتاج احتمالي بالذكاء الاصطناعي»، مع مشاركة التقرير ونسخه للفني.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="phone-col">
+          <button type="button" class="phone-zoom-btn" data-zoom aria-label="تكبير لقطة تقرير الذكاء الاصطناعي">
+            <img id="reportPhoneImg" src="./media/phones/report_ar.webp" alt="شاشة تقرير التشخيص والأسباب الجذرية في OBD Vision" width="520" height="1098" loading="lazy" decoding="async" class="phone-img-section phone-shadow">
+          </button>
+          <span class="zoom-hint" data-i18n="zoomHint">اضغط على الصورة للتكبير</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Feature Section 2: Live Telemetry & Dual-Skin Cockpit HUD -->
+    <section id="cockpit" class="section bg-white">
+      <div class="container">
+        <div class="section-grid">
+          <div class="phone-col order-media-first">
+            <button type="button" class="phone-zoom-btn" data-zoom aria-label="تكبير لقطة القراءات الحية وقمرة القيادة">
+              <img id="livePhoneImg" src="./media/phones/cockpit_hud_ar.webp" alt="شاشة قمرة القيادة HUD في تطبيق OBD Vision" width="520" height="1098" loading="lazy" decoding="async" class="phone-img-section phone-shadow">
+            </button>
+            <span class="zoom-hint" data-i18n="zoomHint">اضغط على الصورة للتكبير</span>
+          </div>
+
+          <div class="section-copy order-copy-second">
+            <h2 class="section-title">
+              <span data-i18n="f2Line1">قمرة قيادة تفاعلية.</span>
+              <span class="editorial-accent" data-i18n="f2Line2">كل حساس أمام عينيك.</span>
+            </h2>
+            <p class="section-lead" data-i18n="f2Desc">
+              شاشة عدادات رياضية بمظهرين (نهاري وليلي HUD) وتصفح أفقي ملء الشاشة، مع مراقبة لحظية لأهم مؤشرات المحرك والكهرباء والوقود وتنبيهات مبكرة قبل تفاقم العطل.
+            </p>
+
+            <ul class="check-list">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                <span data-i18n="f2B1">أكثر من 11 مؤشر OBD-II حي (PIDs): RPM، السرعة، حرارة المبرد، البطارية والدينامو، حمل المحرك، STFT/LTFT، TPS، MAP، MAF، IAT، وTiming Advance.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                <span data-i18n="f2B2">قمرة قيادة بمظهرين (Daylight / Night HUD) مع وضع أفقي كامل، عداد أقصى سرعة، مدة الرحلة، وزر إيقاف مؤقت واستئناف.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                <span data-i18n="f2B3">نظام الإنذار المبكر (Early Warning): يلتقط انحراف خلط الوقود أو ارتفاع الحرارة أو هبوط الجهد مبكراً قبل إضاءة لمبة Check Engine.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Interactive Dual-Skin Cockpit Cluster Showcase -->
+        <div id="cockpitCard" class="cockpit-card">
+          <div class="cockpit-header">
+            <div>
+              <h3 class="cockpit-heading" data-i18n="cockpitHeading">جرّب مظهر قمرة القيادة المزدوج</h3>
+              <p class="cockpit-sub" data-i18n="cockpitSub">بدّل بين الوضع الليلي (Night HUD) للقيادة المسائية والوضع النهاري الواضح.</p>
+            </div>
+            <div class="skin-toggle" role="group" aria-label="تبديل مظهر قمرة القيادة">
+              <button type="button" class="skin-btn active" data-skin="dark" aria-pressed="true" data-i18n="skinDarkBtn">الوضع الليلي HUD</button>
+              <button type="button" class="skin-btn" data-skin="light" aria-pressed="false" data-i18n="skinLightBtn">الوضع النهاري</button>
+            </div>
+          </div>
+
+          <div class="cockpit-stage">
+            <img id="cockpitSkinImg" src="./media/cockpit_dark.webp" alt="مظهر قمرة قيادة OBD Vision" width="1100" height="400" loading="lazy" decoding="async" class="cockpit-skin-img">
+          </div>
+
+          <div class="pid-strip" aria-label="المؤشرات الحية المدعومة">
+            <span class="pid-chip">RPM</span>
+            <span class="pid-chip">Speed (km/h)</span>
+            <span class="pid-chip">Coolant °C</span>
+            <span class="pid-chip">Battery / Alt V</span>
+            <span class="pid-chip">Engine Load %</span>
+            <span class="pid-chip">STFT / LTFT</span>
+            <span class="pid-chip">Throttle TPS</span>
+            <span class="pid-chip">MAP kPa</span>
+            <span class="pid-chip">MAF / IAT</span>
+            <span class="pid-chip">Timing Advance</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Signature Dark Pause Band -->
+    <section class="pause-band bg-dark-band">
+      <div class="pause-band-inner">
+        <h2 class="pause-title">
+          <span data-i18n="bandLine1">يعمل أوفلاين بثبات.</span>
+          <span class="text-sky editorial-accent" data-i18n="bandLine2">ويحمي قرارك الميكانيكي.</span>
+        </h2>
+        <p class="pause-desc" data-i18n="bandDesc">
+          عند انقطاع الإنترنت لا يقوم التطبيق بأي تخمين أو تلفيق — يعرض أكواد الأعطال المقروءة وقواعد RuleEngine الحقيقية فقط مع زر إعادة المحاولة. كما يبدّل بسلاسة عبر IObdRepository بين جهاز ESP32 BLE الحقيقي والمحاكي الداخلي.
+        </p>
+        <div class="pause-badges">
+          <span class="pause-badge" data-i18n="pb1">Zero-Hallucination AI</span>
+          <span class="pause-badge mono" data-i18n="pb2">ESP32 BLE (0000FFE0)</span>
+          <span class="pause-badge" data-i18n="pb3">20-byte MTU Reassembly</span>
+          <span class="pause-badge" data-i18n="pb4">Offline RuleEngine</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Interactive 4-Tab Module Explorer -->
+    <section id="explore" class="section bg-white">
+      <div class="container-mid">
+        <h2 class="section-title section-title-center" data-i18n="tabSectionTitle">
+          أكثر من مجرد قارئ أعطال.
+        </h2>
+
+        <div class="tabs-wrap">
+          <div class="tabs-bar" role="tablist" aria-label="أقسام تطبيق OBD Vision">
+            <button type="button" role="tab" aria-selected="true" class="tab-pill active" data-tab="workshops" data-i18n="tabWorkshops">مراكز الصيانة</button>
+            <button type="button" role="tab" aria-selected="false" class="tab-pill" data-tab="history" data-i18n="tabHistory">المرآب والسجل</button>
+            <button type="button" role="tab" aria-selected="false" class="tab-pill" data-tab="device" data-i18n="tabDevice">جهازي و BLE</button>
+            <button type="button" role="tab" aria-selected="false" class="tab-pill" data-tab="account" data-i18n="tabAccount">الحساب والخصوصية</button>
+          </div>
+        </div>
+
+        <div class="tab-panel" role="tabpanel">
+          <div class="tab-copy">
+            <span id="tabEyebrow" class="tab-eyebrow">مراكز الصيانة وتتبع الإصلاح</span>
+            <h3 id="tabTitle" class="tab-title">اعثر على المركز المناسب وتابع إصلاح سيارتك لحظة بلحظة</h3>
+            <p id="tabDesc" class="tab-desc">تصفّح مراكز الصيانة المعتمدة بالقائمة أو الخريطة مع فلترة ذكية، واحجز موعدك مع إرفاق تقرير التشخيص تلقائياً.</p>
+            <ul id="tabBullets" class="tab-bullets"></ul>
+          </div>
+          <div class="phone-col">
+            <button type="button" class="phone-zoom-btn" data-zoom aria-label="تكبير لقطة الشاشة">
+              <img id="tabPhoneImg" src="./media/phones/workshops_ar.webp" alt="شاشة مراكز الصيانة في OBD Vision" width="520" height="1098" loading="lazy" decoding="async" class="phone-img-tab phone-shadow">
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Interactive 16-Scenario Fault Explorer -->
+    <section id="scenarios" class="section bg-surface">
+      <div class="container">
+        <h2 class="section-title section-title-center" data-i18n="scenTitle">
+          جرّب 16 سيناريو أعطال فوراً.
+        </h2>
+        <p class="section-lead section-lead-center" style="margin-top: 14px;" data-i18n="scenLead">
+          لا تحتاج سيارة أو وصلة OBD لتجربة التطبيق — اختر أي سيناريو من المحاكي المدمج وشاهد القراءات الحية وتحليل الذكاء الاصطناعي فوراً.
+        </p>
+
+        <div class="scenario-filters" role="group" aria-label="تصفية السيناريوهات">
+          <button type="button" class="filter-btn active" data-filter="all" data-i18n="sfAll">الكل (16)</button>
+          <button type="button" class="filter-btn" data-filter="critical" data-i18n="sfCritical">حرج</button>
+          <button type="button" class="filter-btn" data-filter="warning" data-i18n="sfWarning">تحذير</button>
+          <button type="button" class="filter-btn" data-filter="info" data-i18n="sfInfo">معلومة</button>
+          <button type="button" class="filter-btn" data-filter="healthy" data-i18n="sfHealthy">سليم</button>
+        </div>
+
+        <div id="scenariosGrid" class="scenarios-grid"></div>
+      </div>
+    </section>
+
+    <!-- 8. Clean 4-Card Minimal Engineering Grid -->
+    <section class="section bg-white">
+      <div class="container">
+        <h2 class="section-title section-title-center">
+          <span data-i18n="gridLine1">تفاصيل هندسية </span>
+          <span class="editorial-accent" data-i18n="gridLine2">تضمن لك الجودة.</span>
+        </h2>
+
+        <div class="grid-4">
+          <article class="detail-card">
+            <span class="detail-emoji" aria-hidden="true">📡</span>
+            <h3 data-i18n="g1T">بروتوكول ESP32 BLE مخصص</h3>
+            <p data-i18n="g1D">خدمة GATT 0000FFE0 مع Esp32BleFrameParser لإعادة تجميع حزم JSON المقسّمة على شرائح 20 بايت بدون فقدان أي قراءة.</p>
+          </article>
+          <article class="detail-card">
+            <span class="detail-emoji" aria-hidden="true">🌐</span>
+            <h3 data-i18n="g2T">عربي RTL / إنجليزي LTR + وحدات مرنة</h3>
+            <p data-i18n="g2D">تبديل فوري للغة ووحدات المسافة (km / mi) والحرارة (°C / °F) تُطبَّق تلقائياً على جميع المركبات المتصلة.</p>
+          </article>
+          <article class="detail-card">
+            <span class="detail-emoji" aria-hidden="true">☁️</span>
+            <h3 data-i18n="g3T">خلفية سحابية متكاملة</h3>
+            <p data-i18n="g3D">مزامنة عبر Supabase (Auth + PostgREST + Storage) مع محرك ذكاء اصطناعي هجين مستضاف على Vercel.</p>
+          </article>
+          <article class="detail-card">
+            <span class="detail-emoji" aria-hidden="true">🧪</span>
+            <h3 data-i18n="g4T">معمارية نظيفة و110 اختبار آلي</h3>
+            <p data-i18n="g4D">Feature-First Clean Architecture من 10 وحدات باستخدام Cubit وget_it وResult مع تحليل استاتيكي خالٍ من الأخطاء.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. Hairline Minimal FAQ -->
+    <section id="faq" class="section bg-surface">
+      <div class="container-narrow">
+        <h2 class="section-title section-title-center" data-i18n="faqTitle">الأسئلة الشائعة</h2>
+
+        <div class="faq-list">
+          <details open class="faq-item">
+            <summary>
+              <span data-i18n="q1">هل أحتاج سيارة أو جهاز OBD لتجربة التطبيق؟</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </summary>
+            <p data-i18n="a1">لا! يضم التطبيق محاكياً داخلياً يحتوي على 16 سيناريو أعطال واقعي (بالإضافة إلى سيناريو سيارة سليمة)، ما يتيح لك تجربة الفحص والقراءات الحية والذكاء الاصطناعي فوراً.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span data-i18n="q2">كيف أوصل جهاز الفحص بالسيارة؟</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </summary>
+            <p data-i18n="a2">وصّل محول ESP32 BLE OBD-II بمنفذ الـ 16 طرفاً أسفل عجلة القيادة، وأدر مفتاح التشغيل، ثم افتح صفحة «جهازي» داخل التطبيق للاقتران عبر البلوتوث خلال ثوانٍ.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span data-i18n="q3">ماذا يحدث إذا انقطع الإنترنت أثناء الفحص؟</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </summary>
+            <p data-i18n="a3">يستمر التطبيق في قراءة الأكواد والحساسات الحية وتشغيل قواعد السلامة الحتمية (RuleEngine) 100% أوفلاين بدون أي تخمين، مع تنبيه واضح لوضع عدم الاتصال وزر إعادة المحاولة.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span data-i18n="q4">كيف أثبّت ملف الـ APK على هاتفي الأندرويد؟</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </summary>
+            <p data-i18n="a4">اضغط على زر «تحميل APK للأندرويد» أو امسح رمز الـ QR بكاميرا هاتفك، ثم افتح الملف واسمح بالتثبيت من مصادر غير معروفة عند الطلب، واضغط تثبيت.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span data-i18n="q5">هل هذا هو المنتج النهائي أم نسخة تجريبية؟</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </summary>
+            <p data-i18n="a5">الإصدار الحالي v1.0.0 هو نموذج أولي عامل (Working Prototype / Demo) جاهز للتجربة والتقييم التقني. يرجى دائماً مراجعة فني سيارات معتمد قبل استبدال أي قطعة.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. Final Dark CTA Band + Direct APK Download + Scannable QR Code -->
+    <section id="download" class="download-band bg-dark-band">
+      <div class="container-mid download-grid">
+        <div class="download-copy">
+          <h2 class="download-title">
+            <span data-i18n="ctaLine1">جرّب OBD Vision الآن.</span>
+            <span class="text-sky editorial-accent" data-i18n="ctaLine2">حمّل نسخة Android APK مجاناً.</span>
+          </h2>
+          <p class="download-desc" data-i18n="ctaDesc">
+            نسخة v1.0.0 جاهزة للتثبيت الفوري على أجهزة أندرويد — مزودة بـ 16 سيناريو محاكاة لاختبار جميع المميزات بدون سيارة.
+          </p>
+
+          <div class="release-specs">
+            <span class="spec-chip mono" data-i18n="spec1">v1.0.0 (Build 1)</span>
+            <span class="spec-chip" data-i18n="spec2">61.1 MB</span>
+            <span class="spec-chip" data-i18n="spec3">Android 8.0+</span>
+            <span class="spec-chip" data-i18n="spec4">16 سيناريو جاهز</span>
+          </div>
+
+          <a href="https://github.com/dev-momensalman/obd-vision-landing/releases/download/v1.0.0/OBD-Vision-v1.0.0.apk" data-apk-link class="btn-download-light">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/>
+            </svg>
+            <span data-i18n="ctaBtn">تحميل OBD-Vision-v1.0.0.apk</span>
+          </a>
+
+          <p class="install-steps" data-i18n="installNote">
+            طريقة التثبيت: 1) حمّل ملف الـ APK  •  2) فعّل «التثبيت من مصادر غير معروفة» عند الطلب  •  3) ثبّت وجرّب المحاكي فوراً.
+          </p>
+        </div>
+
+        <div class="qr-col">
+          <div class="qr-box">
+            <img src="./media/download_apk_qr.png" alt="رمز QR لتحميل ملف APK لتطبيق OBD Vision" width="400" height="400" loading="lazy" decoding="async">
+          </div>
+          <span class="qr-hint" data-i18n="qrHint">امسح الكود بكاميرا هاتفك لتحميل ملف الـ APK مباشرة</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="./media/app_icon.png" alt="شعار OBD Vision" width="28" height="28" loading="lazy" decoding="async">
+        <span data-i18n="footerCopy">© 2026 OBD Vision — تطوير المهندس مؤمن سالمان. نسخة بروتوتايب تجريبية.</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://www.momen.info/" target="_blank" rel="noopener noreferrer" data-i18n="footerDev">موقع المطوّر</a>
+        <a href="https://github.com/dev-momensalman" target="_blank" rel="noopener noreferrer" data-i18n="footerGithub">حساب GitHub</a>
+        <a href="mailto:hello@momen.info" data-i18n="footerContact">تواصل معنا</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Screenshot Lightbox -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="عرض الصورة مكبرة" hidden>
+    <button id="lightboxClose" type="button" class="lightbox-close" aria-label="إغلاق">✕</button>
+    <div class="lightbox-inner">
+      <img id="lightboxImg" src="" alt="" class="lightbox-img">
+      <div id="lightboxCaption" class="lightbox-caption"></div>
+    </div>
+  </div>
+</body>
+</html>

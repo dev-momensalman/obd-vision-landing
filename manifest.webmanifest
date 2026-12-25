@@ -1,0 +1,16 @@
+{
+  "name": "OBD Vision — تشخيص أعطال المركبات",
+  "short_name": "OBD Vision",
+  "description": "منصة ذكية لتشخيص أعطال المركبات ومراقبة الأداء الحي (OBD-II + Hybrid AI + ESP32 BLE)",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#000C24",
+  "theme_color": "#114AA6",
+  "icons": [
+    {
+      "src": "./media/app_icon.png",
+      "sizes": "256x256",
+      "type": "image/png"
+    }
+  ]
+}
