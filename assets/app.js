@@ -336,7 +336,7 @@
           'Calendar & time-slot booking with automatic report attachment',
           '5-stage live repair tracker (Received → Ready for Pickup)'
         ],
-        img: './media/phones/workshops_ar.webp',
+        img: './media/phones/workshops_en.webp',
         alt: 'Service centers screen in OBD Vision'
       },
       history: {
@@ -348,7 +348,7 @@
           'Organized filters: All, Faults, Routine & Trips',
           'Secure cloud backup with one-tap report sharing'
         ],
-        img: './media/phones/history_ar.webp',
+        img: './media/phones/history_en.webp',
         alt: 'Scan history screen in OBD Vision'
       },
       device: {
@@ -360,7 +360,7 @@
           'One-tap switch between your real car and 16 ready scenarios',
           'Quick connection check before starting any scan'
         ],
-        img: './media/phones/device_ar.webp',
+        img: './media/phones/device_en.webp',
         alt: 'My Device and demo mode screen in OBD Vision'
       },
       account: {
@@ -372,26 +372,26 @@
           'Custom alerts with critical safety warnings always protected',
           'Full privacy with options to download your data or delete your account'
         ],
-        img: './media/phones/profile_ar.webp',
+        img: './media/phones/profile_en.webp',
         alt: 'Account and privacy screen in OBD Vision'
       }
     }
   };
 
-  // All 12 real Pixel 9 Pro framed mockups
+  // All 12 real Pixel 9 Pro framed mockups (auto-swaps AR <-> EN)
   var galleryItems = [
-    { src: './media/phones/home_ar.webp', ar: 'الرئيسية ولوحة الصحة', en: 'Home Dashboard' },
-    { src: './media/phones/precheck_ar.webp', ar: 'فحص ما قبل المسح', en: 'Pre-Scan Safety Check' },
-    { src: './media/phones/report_ar.webp', ar: 'ملخص التقرير الذكي', en: 'Smart Report Summary' },
-    { src: './media/phones/causes_ar.webp', ar: 'أسباب العطل بالاحتمالية', en: 'Ranked Root Causes' },
-    { src: './media/phones/live_ar.webp', ar: 'القراءات الحية للسيارة', en: 'Live Vehicle Gauges' },
-    { src: './media/phones/workshops_ar.webp', ar: 'مراكز الصيانة المعتمدة', en: 'Service Centers' },
-    { src: './media/phones/booking_ar.webp', ar: 'حجز موعد الصيانة', en: 'Appointment Booking' },
-    { src: './media/phones/history_ar.webp', ar: 'سجل الفحوصات والرحلات', en: 'Scan & Trip History' },
-    { src: './media/phones/vehicles_ar.webp', ar: 'مركباتي وإدارة السيارات', en: 'My Vehicles Garage' },
-    { src: './media/phones/device_ar.webp', ar: 'جهازي والمحاكي الذكي', en: 'My Device & Simulator' },
-    { src: './media/phones/profile_ar.webp', ar: 'حسابي والإعدادات', en: 'Profile & Settings' },
-    { src: './media/phones/lang_units_ar.webp', ar: 'اللغة ووحدات القياس', en: 'Language & Units' }
+    { key: 'home', ar: 'الرئيسية ولوحة الصحة', en: 'Home Dashboard' },
+    { key: 'precheck', ar: 'فحص ما قبل المسح', en: 'Pre-Scan Safety Check' },
+    { key: 'report', ar: 'ملخص التقرير الذكي', en: 'Smart Report Summary' },
+    { key: 'causes', ar: 'أسباب العطل بالاحتمالية', en: 'Ranked Root Causes' },
+    { key: 'live', ar: 'القراءات الحية للسيارة', en: 'Live Vehicle Gauges' },
+    { key: 'workshops', ar: 'مراكز الصيانة المعتمدة', en: 'Service Centers' },
+    { key: 'booking', ar: 'حجز موعد الصيانة', en: 'Appointment Booking' },
+    { key: 'history', ar: 'سجل الفحوصات والرحلات', en: 'Scan & Trip History' },
+    { key: 'vehicles', ar: 'مركباتي وإدارة السيارات', en: 'My Vehicles Garage' },
+    { key: 'device', ar: 'جهازي والمحاكي الذكي', en: 'My Device & Simulator' },
+    { key: 'profile', ar: 'حسابي والإعدادات', en: 'Profile & Settings' },
+    { key: 'lang_units', ar: 'اللغة ووحدات القياس', en: 'Language & Units' }
   ];
 
   // All 16 real presets from the app, rewritten in plain everyday driver language
@@ -446,9 +446,10 @@
     if (!track) return;
     track.innerHTML = galleryItems.map(function (item) {
       var label = currentLang === 'ar' ? item.ar : item.en;
+      var src = './media/phones/' + item.key + '_' + currentLang + '.webp';
       return (
-        '<button type="button" class="gallery-card" data-gallery-src="' + item.src + '" data-gallery-caption="' + label + '" aria-label="' + label + '">' +
-          '<img src="' + item.src + '" alt="' + label + '" width="520" height="1098" loading="lazy" decoding="async" class="phone-shadow">' +
+        '<button type="button" class="gallery-card" data-gallery-src="' + src + '" data-gallery-caption="' + label + '" aria-label="' + label + '">' +
+          '<img src="' + src + '" alt="' + label + '" width="520" height="1098" loading="lazy" decoding="async" class="phone-shadow">' +
           '<span class="gallery-caption">' + label + '</span>' +
         '</button>'
       );
@@ -483,7 +484,13 @@
     var img = document.getElementById('cockpitSkinImg');
     var isLight = currentCockpit === 'light';
     card.classList.toggle('is-light', isLight);
-    img.src = isLight ? './media/cockpit_light.webp' : './media/cockpit_hud_live.webp';
+    if (isLight) {
+      img.src = './media/cockpit_light.webp';
+      img.alt = currentLang === 'ar' ? 'قمرة القيادة النهارية لتطبيق OBD Vision' : 'OBD Vision Daylight cockpit cluster';
+    } else {
+      img.src = currentLang === 'en' ? './media/cockpit_hud_live_en.webp' : './media/cockpit_hud_live.webp';
+      img.alt = currentLang === 'ar' ? 'قمرة القيادة الليلية الحقيقية من تطبيق OBD Vision' : 'Live Night HUD cockpit screenshot from OBD Vision';
+    }
     document.querySelectorAll('.skin-btn').forEach(function (btn) {
       var active = btn.dataset.skin === currentCockpit;
       btn.classList.toggle('active', active);
@@ -502,10 +509,25 @@
       if (langObj[key]) el.textContent = langObj[key];
     });
 
-    document.getElementById('heroPhoneImg').src = './media/phones/home_ar.webp';
-    document.getElementById('reportPhoneImg').src = './media/phones/report_ar.webp';
-    document.getElementById('livePhoneImg').src = './media/phones/live_ar.webp';
+    var heroImg = document.getElementById('heroPhoneImg');
+    heroImg.src = './media/phones/home_' + currentLang + '.webp';
+    heroImg.alt = currentLang === 'ar' ? 'الشاشة الرئيسية لتطبيق OBD Vision' : 'OBD Vision Home Dashboard';
+    heroImg.dataset.zoomSrc = heroImg.src;
+    heroImg.dataset.zoomCaption = heroImg.alt;
 
+    var reportImg = document.getElementById('reportPhoneImg');
+    reportImg.src = './media/phones/report_' + currentLang + '.webp';
+    reportImg.alt = currentLang === 'ar' ? 'شاشة تقرير التشخيص والأسباب في OBD Vision' : 'OBD Vision Smart Diagnostic Report';
+    reportImg.dataset.zoomSrc = reportImg.src;
+    reportImg.dataset.zoomCaption = reportImg.alt;
+
+    var liveImg = document.getElementById('livePhoneImg');
+    liveImg.src = './media/phones/live_' + currentLang + '.webp';
+    liveImg.alt = currentLang === 'ar' ? 'شاشة القراءات الحية في تطبيق OBD Vision' : 'OBD Vision Live Telemetry Gauges';
+    liveImg.dataset.zoomSrc = liveImg.src;
+    liveImg.dataset.zoomCaption = liveImg.alt;
+
+    renderCockpit();
     renderTab();
     renderGallery();
     renderScenarios();
