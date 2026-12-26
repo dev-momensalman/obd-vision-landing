@@ -266,15 +266,19 @@ img, svg {
 .nav-actions {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 6px;
   flex-shrink: 0;
 }
 
+@media (min-width: 640px) {
+  .nav-actions { gap: 10px; }
+}
+
 .lang-btn {
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 700;
   color: var(--muted);
-  padding: 7px 12px;
+  padding: 6px 10px;
   border-radius: var(--radius-pill);
   border: 1px solid transparent;
   transition: background 0.15s ease, color 0.15s ease;
@@ -288,15 +292,24 @@ img, svg {
 .nav-cta {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 9px 18px;
+  gap: 6px;
+  padding: 8px 13px;
   border-radius: var(--radius-pill);
   background: var(--brand);
   color: var(--white);
-  font-size: 13.5px;
+  font-size: 12.5px;
   font-weight: 700;
+  white-space: nowrap;
   box-shadow: var(--shadow-sm);
   transition: background 0.18s ease, transform 0.18s ease;
+}
+
+@media (min-width: 640px) {
+  .nav-cta {
+    gap: 7px;
+    padding: 9px 18px;
+    font-size: 13.5px;
+  }
 }
 
 .nav-cta:hover {
